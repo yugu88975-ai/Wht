@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Target Report - SYSTEM HACKZ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800&family=Rajdhani:wght@600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: #0a1f0a; color: #e0ffe0; min-height: 100vh; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: rgba(10, 30, 10, 0.9); border-radius: 15px; padding: 25px; border: 1px solid #1a5c1a; box-shadow: 0 0 30px rgba(0, 255, 100, 0.1); }
+        .header { text-align: center; padding-bottom: 20px; border-bottom: 2px solid #1a5c1a; margin-bottom: 25px; }
+        h1 { color: #00ff66; font-size: 2.2rem; margin-bottom: 8px; }
+        .subtitle { color: #80ffaa; font-size: 1rem; }
+        .input-group { margin-bottom: 20px; }
+        label { display: block; color: #00ff66; margin-bottom: 8px; font-weight: 600; font-size: 1.1rem; }
+        input { width: 100%; padding: 15px; background: #051505; border: 2px solid #1a5c1a; border-radius: 10px; color: #00ff66; font-size: 1.1rem; outline: none; transition: 0.3s; }
+        input:focus { border-color: #00ff66; box-shadow: 0 0 15px rgba(0, 255, 100, 0.2); }
+        .message-box { background: #051505; border: 2px solid #1a5c1a; border-radius: 10px; padding: 25px; min-height: 320px; color: #c0ffc0; line-height: 1.6; font-size: 1.05rem; white-space: pre-wrap; overflow-y: auto; margin: 25px 0; }
+        .highlight { background: rgba(0, 255, 100, 0.15); color: #00ffaa; padding: 3px 8px; border-radius: 5px; border: 1px solid #1a5c1a; font-weight: bold; }
+        .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 25px; }
+        @media (max-width: 600px) { .buttons { grid-template-columns: 1fr; } }
+        button { padding: 17px; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 12px; }
+        .copy-btn { background: #006600; color: #a0ffa0; border: 2px solid #00aa44; }
+        .copy-btn:hover { background: #008800; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0, 255, 100, 0.2); }
+        .warning-btn { background: #993300; color: #ffccaa; border: 2px solid #ff6600; }
+        .warning-btn:hover { background: #bb4400; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255, 100, 0, 0.2); }
+        .block-btn { background: #cc0000; color: #ffaaaa; border: 2px solid #ff3333; grid-column: span 2; margin-top: 10px; }
+        .block-btn:hover { background: #ff0000; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255, 0, 0, 0.2); }
+        .success { background: rgba(0, 100, 0, 0.9); color: #a0ffa0; padding: 15px; border-radius: 10px; text-align: center; margin-top: 20px; border: 1px solid #00aa44; display: none; }
+        .target-status { background: rgba(255, 50, 50, 0.2); border: 2px solid #ff3333; border-radius: 10px; padding: 15px; margin: 15px 0; text-align: center; display: none; }
+        .blocked-number { color: #ff6666; font-weight: bold; }
+        footer { text-align: center; margin-top: 30px; color: #80aa80; font-size: 0.9rem; padding-top: 20px; border-top: 1px solid #1a3a1a; }
+        .owner { margin-top: 25px; padding: 20px; background: rgba(0, 20, 0, 0.8); border-radius: 12px; border: 1px solid #00ff66; box-shadow: 0 0 25px rgba(0, 255, 100, 0.2); }
+        .owner-name { 
+            font-size: 2.2rem; 
+            color: #00ff66; 
+            font-weight: 800; 
+            letter-spacing: 3px; 
+            text-shadow: 0 0 15px #00ff66, 0 0 30px #00ff66, 0 0 45px #00ff66;
+            font-family: 'Orbitron', 'Courier New', monospace;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #00ff66, #00ffaa, #00ff66);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 15px #00ff66, 0 0 30px #00ff66; }
+            to { text-shadow: 0 0 20px #00ff66, 0 0 40px #00ff66, 0 0 60px #00ff66; }
+        }
+        .owner-tag { 
+            font-size: 1rem; 
+            color: #80ffaa; 
+            font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+            letter-spacing: 2px;
+            text-shadow: 0 0 8px rgba(0, 255, 100, 0.5);
+        }
+        .counter { text-align: center; margin: 10px 0 20px; color: #00ffaa; font-size: 1rem; }
+        .counter-number { font-size: 1.5rem; color: #00ff66; font-weight: bold; text-shadow: 0 0 10px rgba(0, 255, 100, 0.5); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-user-slash"></i> WhatsApp Target Report</h1>
+            <p class="subtitle">Enter target details → Copy report → Contact WhatsApp support</p>
+            
+            <div class="counter">
+                Page Used: <span class="counter-number" id="pageCounter">0</span> times
+            </div>
+        </div>
+        
+        <!-- TARGET BLOCK STATUS -->
+        <div class="target-status" id="targetStatus">
+            <i class="fas fa-ban"></i> 
+            <span id="statusText">Number blocked successfully!</span>
+        </div>
+        
+        <!-- TARGET REPORT FORM -->
+        <div class="input-group">
+            <label for="targetName"><i class="fas fa-user-tag"></i> Target Name (Optional):</label>
+            <input type="text" id="targetName" placeholder="Enter target name" maxlength="50">
+        </div>
+        
+        <div class="input-group">
+            <label for="scammerPhone"><i class="fas fa-phone-slash"></i> Target's Phone Number:</label>
+            <input type="tel" id="scammerPhone" placeholder="+91 9876543210" maxlength="20" autofocus>
+        </div>
+        
+        <label><i class="fas fa-exclamation-triangle"></i> Ready Report Message:</label>
+        <div class="message-box" id="reportMessageBox">
+Subject: URGENT: Ban Verified Target +91XXXXXXXXXX
+
+Hi WhatsApp Support,
+
+Report: The number +91XXXXXXXXXX is a confirmed target doing financial fraud and harassment. Ban it NOW.
+
+- Number: +91XXXXXXXXXX
+- Reason: Active scams, phishing, violating WhatsApp rules.
+- Urgent action needed to protect users.
+
+Block this number permanently. Confirm.
+
+Thanks,
+        </div>
+        
+        <div class="success" id="successMsg">
+            <i class="fas fa-check-circle"></i> Report message copied! Ready to send to WhatsApp.
+        </div>
+        
+        <div class="buttons">
+            <button class="copy-btn" id="copyBtn">
+                <i class="fas fa-copy"></i> Copy Report
+            </button>
+            <button class="warning-btn" id="warningBtn">
+                <i class="fab fa-whatsapp"></i> WhatsApp Support
+            </button>
+            <button class="block-btn" id="blockBtn">
+                <i class="fas fa-ban"></i> Mark as Blocked Target
+            </button>
+        </div>
+        
+        <footer>
+            <p><strong>Note:</strong> Report targets immediately to protect others. WhatsApp response time is usually 24-72 hours.</p>
+            
+            <div class="owner">
+                <div class="owner-name">SYSTEM HACKZ</div>
+                <div class="owner-tag">Premium Target Report Tool | Page Usage: <span id="footerCounter">0</span></div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Page Counter
+        let pageCount = localStorage.getItem('pageCounter') || 0;
+        pageCount++;
+        localStorage.setItem('pageCounter', pageCount);
+        document.getElementById('pageCounter').textContent = pageCount;
+        document.getElementById('footerCounter').textContent = pageCount;
+        
+        // Elements
+        const targetNameInput = document.getElementById('targetName');
+        const scammerPhoneInput = document.getElementById('scammerPhone');
+        const copyBtn = document.getElementById('copyBtn');
+        const warningBtn = document.getElementById('warningBtn');
+        const blockBtn = document.getElementById('blockBtn');
+        const successMsg = document.getElementById('successMsg');
+        const targetStatus = document.getElementById('targetStatus');
+        const statusText = document.getElementById('statusText');
+        const reportMessageBox = document.getElementById('reportMessageBox');
+        
+        // Auto-update target report message
+        function updateReportMessage() {
+            const number = scammerPhoneInput.value.trim();
+            const name = targetNameInput.value.trim();
+            
+            let originalMessage = `Subject: URGENT: Ban Verified Target +91XXXXXXXXXX
+
+Hi WhatsApp Support,
+
+Report: The number +91XXXXXXXXXX is a confirmed target doing financial fraud and harassment. Ban it NOW.
+
+- Number: +91XXXXXXXXXX
+- Reason: Active scams, phishing, violating WhatsApp rules.`;
+            
+            // Add target name if provided
+            if (name) {
+                originalMessage += `\n- Target Name: ${name}`;
+            }
+            
+            originalMessage += `
+- Urgent action needed to protect users.
+
+Block this number permanently. Confirm.
+
+Thanks,`;
+            
+            if (number) {
+                const updatedMessage = originalMessage.replace(/\+91XXXXXXXXXX/g, number);
+                reportMessageBox.textContent = updatedMessage;
+            } else {
+                reportMessageBox.textContent = originalMessage;
+            }
+        }
+        
+        // Listen to input changes
+        targetNameInput.addEventListener('input', updateReportMessage);
+        scammerPhoneInput.addEventListener('input', updateReportMessage);
+        
+        // Copy report message
+        copyBtn.addEventListener('click', function() {
+            const messageText = reportMessageBox.textContent;
+            
+            navigator.clipboard.writeText(messageText).then(() => {
+                successMsg.style.display = 'block';
+                copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                copyBtn.style.background = '#00aa44';
+                
+                setTimeout(() => {
+                    successMsg.style.display = 'none';
+                    copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy Report';
+                    copyBtn.style.background = '#006600';
+                }, 3000);
+            });
+        });
+        
+        // WhatsApp redirect
+        warningBtn.addEventListener('click', function() {
+            window.open('https://www.whatsapp.com/contact/', '_blank');
+            warningBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Redirecting...';
+            setTimeout(() => {
+                warningBtn.innerHTML = '<i class="fab fa-whatsapp"></i> WhatsApp Support';
+            }, 1500);
+        });
+        
+        // Block target number
+        blockBtn.addEventListener('click', function() {
+            const scammerNumber = scammerPhoneInput.value.trim();
+            const scammerName = targetNameInput.value.trim();
+            
+            if (!scammerNumber) {
+                statusText.innerHTML = 'Please enter a phone number first!';
+                targetStatus.style.display = 'block';
+                targetStatus.style.background = 'rgba(255, 200, 50, 0.2)';
+                targetStatus.style.borderColor = '#ffcc00';
+                return;
+            }
+            
+            // Save blocked number
+            const blockedNumbers = JSON.parse(localStorage.getItem('blockedNumbers') || '[]');
+            const targetInfo = {
+                number: scammerNumber,
+                name: scammerName || 'Unknown',
+                date: new Date().toLocaleString()
+            };
+            
+            // Check if already blocked
+            const alreadyBlocked = blockedNumbers.some(item => item.number === scammerNumber);
+            
+            if (!alreadyBlocked) {
+                blockedNumbers.push(targetInfo);
+                localStorage.setItem('blockedNumbers', JSON.stringify(blockedNumbers));
+            }
+            
+            // Show success message
+            let displayText = scammerName 
+                ? `Target blocked: ${scammerName} (<span class="blocked-number">${scammerNumber}</span>)`
+                : `Target blocked: <span class="blocked-number">${scammerNumber}</span>`;
+            
+            statusText.innerHTML = `${displayText} has been marked for banning!`;
+            targetStatus.style.display = 'block';
+            targetStatus.style.background = 'rgba(255, 50, 50, 0.2)';
+            targetStatus.style.borderColor = '#ff3333';
+            
+            // Animate button
+            blockBtn.innerHTML = '<i class="fas fa-check"></i> Blocked!';
+            blockBtn.style.background = '#cc2200';
+            
+            setTimeout(() => {
+                blockBtn.innerHTML = '<i class="fas fa-ban"></i> Mark as Blocked Target';
+                blockBtn.style.background = '#cc0000';
+            }, 2000);
+        });
+        
+        // Check if entered number is already blocked
+        scammerPhoneInput.addEventListener('blur', function() {
+            const number = scammerPhoneInput.value.trim();
+            if (number) {
+                const blockedNumbers = JSON.parse(localStorage.getItem('blockedNumbers') || '[]');
+                const blockedItem = blockedNumbers.find(item => item.number === number);
+                
+                if (blockedItem) {
+                    const nameText = blockedItem.name !== 'Unknown' ? ` (${blockedItem.name})` : '';
+                    statusText.innerHTML = `This number <span class="blocked-number">${number}${nameText}</span> is already in blocked list!`;
+                    targetStatus.style.display = 'block';
+                    targetStatus.style.background = 'rgba(255, 100, 100, 0.3)';
+                    targetStatus.style.borderColor = '#ff6666';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
